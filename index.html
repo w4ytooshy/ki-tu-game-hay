@@ -1,74 +1,269 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Kí Tự Game Hay</title>
-  <link rel="icon" href="./taoanhdep_net_anh_96034.jpg.png">
   <style>
-    body{margin:0;background:#fff;color:#111;font:14px/1.4 system-ui,sans-serif}
-    .w{max-width:900px;margin:0 auto;padding:14px}
-    .brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-    .brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid #ddd}
-    .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-    input,button,select{padding:8px 10px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111}
+    :root{
+      --bg:#f6f7fb;--card:#fff;--text:#14161a;--muted:#667085;--line:#e5e7eb;--accent:#111827;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{max-width:960px;margin:0 auto;padding:14px}
+    .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .logo{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff}
+    h1{font-size:18px;margin:0}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    input,select,button{
+      height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:0 12px;font:inherit
+    }
     input{flex:1;min-width:180px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-    .card{border:1px solid #ddd;border-radius:10px;padding:8px;text-align:center;cursor:pointer;user-select:none}
-    .card:active{transform:scale(.97)}
-    .v{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .l{font-size:11px;color:#666;margin-top:2px}
-    footer{margin:24px 0 12px;text-align:center;font-size:13px;color:#444}
-    footer a{color:#111;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-    footer img{height:24px;width:auto;vertical-align:middle;border-radius:4px}
+    button{cursor:pointer;font-weight:600}
+    button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+    .item{
+      background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;min-height:68px
+    }
+    .item:active{transform:scale(.97)}
+    .v{font-size:17px;line-height:1.2;word-break:break-all;text-align:center}
+    .l{font-size:11px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .more{display:block;margin:14px auto 6px;padding:0 20px}
+    .toast{
+      position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;
+      padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s
+    }
+    .toast.show{opacity:1}
+    footer{
+      margin-top:26px;padding:14px 0 24px;border-top:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px
+    }
+    footer a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:600}
+    footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
   </style>
 </head>
 <body>
-<div class="w">
-  <div class="brand">
-    <img src="./taoanhdep_net_anh_96034.jpg.png" alt="Kí Tự Game Hay">
-    <strong>Kí Tự Game Hay</strong>
+  <div class="wrap">
+    <div class="top">
+      <img class="logo" src="./taoanhdep_net_anh_96034.jpg.png" alt="Logo" />
+      <h1>Kí Tự Game Hay</h1>
+    </div>
+
+    <div class="bar">
+      <input id="txt" placeholder="Nhập tên FF / ghép kí tự..." />
+      <select id="cat"><option value="all">Tất cả</option></select>
+      <button class="primary" id="copyBtn">Copy tên</button>
+      <button id="clearBtn">Xóa</button>
+    </div>
+
+    <div class="bar">
+      <input id="q" placeholder="Lọc nhanh kí tự / tên / nhóm..." />
+    </div>
+
+    <div class="meta">
+      <span id="count">Đang tải...</span>
+      <span>Chạm ô để ghép vào tên</span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+    <button id="moreBtn" class="more" style="display:none">Xem thêm</button>
+
+    <footer>
+      <span>đọc truyện tranh hay tại</span>
+      <a href="#tthn-qd4" target="_blank" rel="noopener">
+        <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4" />
+        <span>TTHN QD4</span>
+      </a>
+    </footer>
   </div>
-  <div class="bar">
-    <input id="txt" placeholder="Nhập tên FF / ghép kí tự...">
-    <select id="cat"><option value="">Tất cả</option></select>
-    <button id="copyBtn" type="button">Copy tên</button>
-    <button id="clearBtn" type="button">Xóa</button>
-  </div>
-  <div id="grid" class="grid"></div>
-  <footer>
-    <a href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener">
-      đọc truyện tranh hay tại <img src="./taoanhdep_net_anh_68397.jpg.png" alt="Logo TTHN QD4">
-    </a>
-  </footer>
-</div>
-<script>
-let D=[];
-const $ = s => document.querySelector(s);
-const grid=$('#grid'), cat=$('#cat'), txt=$('#txt');
-function draw(){
-  const f=cat.value;
-  const list=D.filter(x=>!f||x.cat===f);
-  grid.innerHTML=list.map(x=>`<div class="card" data-v="${encodeURIComponent(x.val)}"><div class="v">${x.val}</div><div class="l">${x.label||x.cat||''}</div></div>`).join('') || '<p>Chưa có dữ liệu</p>';
-}
-grid.onclick=e=>{
-  const c=e.target.closest('.card'); if(!c) return;
-  const v=decodeURIComponent(c.dataset.v);
-  txt.value+=v;
-  navigator.clipboard?.writeText(v).catch(()=>{});
-};
-$('#copyBtn').onclick=()=>navigator.clipboard?.writeText(txt.value).catch(()=>{});
-$('#clearBtn').onclick=()=>{txt.value='';};
-cat.onchange=draw;
-(async()=>{
-  try{
-    const r=await fetch('./data.json',{cache:'no-store'});
-    D=await r.json();
-    const cats=[...new Set(D.map(x=>x.cat).filter(Boolean))];
-    cat.innerHTML='<option value="">Tất cả</option>'+cats.map(c=>`<option>${c}</option>`).join('');
-    draw();
-  }catch{grid.innerHTML='<p>Lỗi đọc data.json</p>';}
-})();
-</script>
+
+  <div id="toast" class="toast">Đã copy!</div>
+
+  <script>
+    const PAGE_SIZE = 120;
+    let items = [];
+    let filtered = [];
+    let shown = PAGE_SIZE;
+
+    const grid = document.getElementById("grid");
+    const catSel = document.getElementById("cat");
+    const txt = document.getElementById("txt");
+    const q = document.getElementById("q");
+    const countEl = document.getElementById("count");
+    const moreBtn = document.getElementById("moreBtn");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1300);
+    }
+
+    function buildItems(){
+      const out = [];
+      const seen = new Set();
+      const add = (cat, label, val) => {
+        const key = cat + "|" + val;
+        if (!val || seen.has(key)) return;
+        seen.add(key);
+        out.push({ cat, label, val });
+      };
+
+      const pairs = [
+        ["『","』"],["「","」"],["【","】"],["《","》"],["〈","〉"],["〔","〕"],
+        ["꧁","꧂"],["༺","༻"],["〆","〆"],["彡","彡"],["『ツ","ツ』"],["【父","父】"],
+        ["★彡","彡★"],["♛彡","彡♛"],["『⚡","⚡』"],["『龍","龍』"],["『影","影』"],["『鬼","鬼』"],
+        ["『神","神』"],["『狼","狼』"],["『翼","翼"],["『♥","♥』"],["『✦","✦』"],["『✿","✿』"]
+      ];
+      const syms = [
+        ..."亗♛♕♚♔★☆✦✧✵✯✪✫✬✭✮⚡🔥⚔♥♡❥❣웃유❖◈◆◇■□▲△▼▽●○◎◉⊕⊗",
+        ..."翼龍狼影神鬼魔魂皇帝王霸杀斬滅煞聖仙妖靈櫻蘭蓮菊梅竹松",
+        ..."☘✿❀❁❂❃❄❅❆♪♫♬♩♭♯☀☁☂☃☄☎☏☐☑☒☜☞☟☠☢☣☤☥☦☧☨☩",
+        ..."♈♉♊♋♌♍♎♏♐♑♒♓♠♣♥♦♤♧♨♻♾⚛☮☯☰☱☲☳☴☵☶☷"
+      ];
+      const blanks = [
+        ["Trống FF","\u3164"],["Trống LQ","\u2800"],["Trống PUBG","\u3164\u3164"],
+        ["Khoảng hẹp","\u200b"],["Khoảng tóc","\u200a"],["Khoảng ẩn","\u2063"]
+      ];
+      const colors = [
+        ["Đỏ","FF0000"],["Xanh lá","00FF00"],["Xanh dương","0000FF"],["Vàng","FFFF00"],
+        ["Hồng","FF00FF"],["Ngọc","00FFFF"],["Cam","FF7F00"],["Tím","8B00FF"],
+        ["Trắng","FFFFFF"],["Đen","000000"],["Vàng kim","FFD700"],["Hồng phấn","FF69B4"]
+      ];
+      const maps = [
+        ["Mũ","⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ"],
+        ["Nhỏ","ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ"],
+        ["Đậm","𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳"],
+        ["Nghiêng","𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧"],
+        ["Gothic","𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷"],
+        ["Khoanh","ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ"]
+      ];
+
+      pairs.forEach(([l, r]) => add("Cặp", "Khung", `${l} ${r}`));
+      for (let i = 0; i < pairs.length && out.length < 360; i++) {
+        for (let j = 0; j < syms.length && out.length < 360; j++) {
+          const [l, r] = pairs[i];
+          add("Cặp", "Ghép", `${l}${syms[j]}${r}`);
+        }
+      }
+
+      syms.forEach(s => add("Kí tự", "Đơn", s));
+      for (let i = 0; i < syms.length && out.length < 980; i++) {
+        for (let j = i + 1; j < syms.length && out.length < 980; j++) {
+          if ((i + j) % 3 === 0) add("Kí tự", "Đôi", `${syms[i]}${syms[j]}`);
+        }
+      }
+
+      maps.forEach(([label, alphabet]) => {
+        [...alphabet].forEach((ch, idx) => {
+          const base = String.fromCharCode(97 + (idx % 26));
+          add("Chữ kiểu", `${label} ${base}`, ch);
+        });
+      });
+
+      blanks.forEach(([label, val]) => add("Trống", label, val));
+
+      colors.forEach(([name, hex]) => {
+        add("Màu FF", name, `[${hex}]`);
+        add("Màu FF", `${name} [b]`, `[b][${hex}]`);
+        add("Màu FF", `${name} [i]`, `[i][${hex}]`);
+      });
+
+      const prefixes = ["亗","♛","★","✦","⚡","『","【","《","꧁","༺"];
+      const suffixes = ["亗","♛","★","✦","⚡","』","】","》","꧂","༻"];
+      const tags = ["PRO","VN","FF","LQ","KING","GOD","鬼","影","龍","翼","999","X"];
+      for (const p of prefixes) {
+        for (const t of tags) {
+          for (const s of suffixes) {
+            if (out.length >= 1500) break;
+            add("Mẫu tên", t, `${p}${t}${s}`);
+          }
+          if (out.length >= 1500) break;
+        }
+        if (out.length >= 1500) break;
+      }
+      return out;
+    }
+
+    function initCats(){
+      const cats = [...new Set(items.map(x => x.cat))];
+      catSel.innerHTML = '<option value="all">Tất cả</option>' +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function applyFilter(){
+      const c = catSel.value;
+      const kw = q.value.trim().toLowerCase();
+      filtered = items.filter(x => {
+        if (c !== "all" && x.cat !== c) return false;
+        if (!kw) return true;
+        return x.label.toLowerCase().includes(kw) || x.val.toLowerCase().includes(kw) || x.cat.toLowerCase().includes(kw);
+      });
+      shown = PAGE_SIZE;
+      render();
+    }
+
+    function render(){
+      const slice = filtered.slice(0, shown);
+      const frag = document.createDocumentFragment();
+      slice.forEach(x => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item";
+        btn.innerHTML = `<span class="v">${escapeHtml(x.val)}</span><span class="l">${escapeHtml(x.label)}</span>`;
+        btn.addEventListener("click", () => insertVal(x.val));
+        frag.appendChild(btn);
+      });
+      grid.innerHTML = "";
+      grid.appendChild(frag);
+      countEl.textContent = `Hiển thị ${slice.length} / ${filtered.length} (tổng ${items.length})`;
+      moreBtn.style.display = filtered.length > shown ? "block" : "none";
+    }
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function insertVal(val){
+      const start = txt.selectionStart ?? txt.value.length;
+      const end = txt.selectionEnd ?? txt.value.length;
+      txt.value = txt.value.slice(0, start) + val + txt.value.slice(end);
+      const pos = start + val.length;
+      txt.focus();
+      txt.setSelectionRange(pos, pos);
+      showToast("Đã ghép!");
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!txt.value) return showToast("Chưa có tên!");
+      try{
+        await navigator.clipboard.writeText(txt.value);
+      }catch{
+        txt.select();
+        document.execCommand("copy");
+      }
+      showToast("Đã copy tên!");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      txt.value = "";
+      txt.focus();
+    });
+
+    moreBtn.addEventListener("click", () => {
+      shown += PAGE_SIZE;
+      render();
+    });
+
+    catSel.addEventListener("change", applyFilter);
+    q.addEventListener("input", applyFilter);
+
+    items = buildItems();
+    initCats();
+    applyFilter();
+  </script>
 </body>
 </html>
