@@ -1,0 +1,6 @@
+[
+  { "id": "p1", "cat": "Cặp", "label": "Cặp", "val": "『』" },
+  { "id": "s1", "cat": "Kí tự", "label": "Kí tự", "val": "★" },
+  { "id": "b1", "cat": "Trống", "label": "Trống", "val": "\u200b" },
+  { "id": "c1", "cat": "Màu FF", "label": "Màu FF", "val": "[FF0000]" }
+]
