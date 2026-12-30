@@ -38,10 +38,15 @@
     .toast.show{opacity:1}
     footer{
       margin-top:26px;padding:14px 0 24px;border-top:1px solid var(--line);
-      display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px
     }
     footer a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:600}
     footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+    .link-btn{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+    .link-box{display:none;width:100%;max-width:460px;gap:6px;margin-top:6px}
+    .link-box.show{display:flex}
+    .link-box input{height:34px;font-size:13px;min-width:0}
+    .link-box button{height:34px;font-size:12px}
   </style>
 </head>
 <body>
@@ -72,10 +77,15 @@
 
     <footer>
       <span>đọc truyện tranh hay tại</span>
-      <a href="#tthn-qd4" target="_blank" rel="noopener">
+      <a id="storyLink" href="https://w4ytooshy.github.io/ki-tu-game-hay/" target="_blank" rel="noopener noreferrer">
         <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4" />
         <span>TTHN QD4</span>
       </a>
+      <button type="button" class="link-btn" id="editStoryBtn">Đổi link truyện</button>
+      <div class="link-box" id="storyBox">
+        <input id="storyInput" type="url" placeholder="Dán link web đọc truyện (https://...)" />
+        <button type="button" class="primary" id="saveStoryBtn">Lưu</button>
+      </div>
     </footer>
   </div>
 
@@ -83,6 +93,9 @@
 
   <script>
     const PAGE_SIZE = 120;
+    const STORY_KEY = "tthn_qd4_story_url";
+    const DEFAULT_STORY_URL = "https://w4ytooshy.github.io/ki-tu-game-hay/";
+
     let items = [];
     let filtered = [];
     let shown = PAGE_SIZE;
@@ -94,6 +107,45 @@
     const countEl = document.getElementById("count");
     const moreBtn = document.getElementById("moreBtn");
     const toast = document.getElementById("toast");
+
+    const storyLink = document.getElementById("storyLink");
+    const editStoryBtn = document.getElementById("editStoryBtn");
+    const storyBox = document.getElementById("storyBox");
+    const storyInput = document.getElementById("storyInput");
+    const saveStoryBtn = document.getElementById("saveStoryBtn");
+
+    function normalizeUrl(raw){
+      const val = (raw || "").trim();
+      if (!val) return DEFAULT_STORY_URL;
+      const withScheme = /^https?:\/\//i.test(val) ? val : "https://" + val;
+      try{
+        const u = new URL(withScheme);
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : DEFAULT_STORY_URL;
+      }catch{
+        return DEFAULT_STORY_URL;
+      }
+    }
+
+    function initStoryLink(){
+      const saved = localStorage.getItem(STORY_KEY);
+      const url = normalizeUrl(saved);
+      storyLink.href = url;
+      storyInput.value = url;
+    }
+
+    editStoryBtn.addEventListener("click", () => {
+      storyBox.classList.toggle("show");
+      storyInput.focus();
+    });
+
+    saveStoryBtn.addEventListener("click", () => {
+      const url = normalizeUrl(storyInput.value);
+      localStorage.setItem(STORY_KEY, url);
+      storyLink.href = url;
+      storyInput.value = url;
+      storyBox.classList.remove("show");
+      showToast("Đã lưu link truyện!");
+    });
 
     function showToast(msg){
       toast.textContent = msg;
@@ -261,6 +313,7 @@
     catSel.addEventListener("change", applyFilter);
     q.addEventListener("input", applyFilter);
 
+    initStoryLink();
     items = buildItems();
     initCats();
     applyFilter();
